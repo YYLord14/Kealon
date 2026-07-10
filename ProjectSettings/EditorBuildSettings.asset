@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/baslangic.unity
+    guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/gunesli_tarlalar.unity
+    guid: 023d3b061dcf9864e91047b787fb7cce
+  - enabled: 1
+    path: Assets/Scenes/hakkinda.unity
+    guid: 6663b082f4590cd47a504e6498564d3c
+  - enabled: 1
+    path: Assets/Scenes/settings.unity
+    guid: b33e6b5eaffec564ab0810d7957316a9
+  - enabled: 1
+    path: Assets/Scenes/gecicisahne.unity
+    guid: 48ea105b1736fd44b9b0404ed0b0100a
+  - enabled: 1
+    path: Assets/Scenes/citbulmaca.unity
+    guid: 5fa1929514b187945bfd93cd9ac43bfb
+  m_configObjects: {}

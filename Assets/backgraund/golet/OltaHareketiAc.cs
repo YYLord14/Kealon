@@ -2,13 +2,17 @@ using UnityEngine;
 
 public class OltaHareketiAc : MonoBehaviour
 {
-    // Bu fonksiyonu istersen bir Butonun OnClick() olayına bağlayabilirsin,
-    // istersen de kendi tetikleyici scriptlerinin içinden çağırabilirsin.
     public void OltaKontrolunuAc()
     {
-        OltaMiniGame oltaSistemi = FindObjectOfType<OltaMiniGame>();
+        // (true) parametresi, sahne ilk açıldığında kapalı olan objeleri de bulmasını sağlar
+        OltaMiniGame oltaSistemi = FindFirstObjectByType<OltaMiniGame>(FindObjectsInactive.Include);
+        
         if (oltaSistemi != null)
         {
+            // Önce mini oyunun ana panelini/nesnesini görünür yapıyoruz
+            oltaSistemi.gameObject.SetActive(true);
+            
+            // Ardından hareket tuşlarını aktif ediyoruz
             oltaSistemi.OyunHareketiniAc();
         }
         else
@@ -17,7 +21,6 @@ public class OltaHareketiAc : MonoBehaviour
         }
     }
 
-    // Eğer bir alana tıklandığında (Collider varsa) açılmasını istersen:
     private void OnMouseDown()
     {
         OltaKontrolunuAc();

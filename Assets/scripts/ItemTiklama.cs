@@ -3,61 +3,85 @@ using UnityEngine;
 public class ItemTiklama : MonoBehaviour
 {
     [Header("Mesafe Kontrolü")]
-    public float etkilesimMesafesi = 3f; //
+    public float etkilesimMesafesi = 3f;
 
     [Header("İmleç ve Görsel Efekt")]
-    public Texture2D gozImleci; //[cite: 3]
-    public Color parlamaRengi = Color.yellow; //[cite: 3]
+    public Texture2D gozImleci;
+    public Color parlamaRengi = Color.yellow; 
 
     [Header("Yeni Kamera Sistemi")]
     [Tooltip("Bu nesneye tıklandığında aktif edilecek olan kamerayı sürükleyin.")]
     public GameObject aktifEdilecekKamera;
 
-    private Transform playerTransform; //[cite: 3]
-    private SpriteRenderer spriteRenderer; //[cite: 3]
-    private Color orijinalRenk; //[cite: 3]
+    private Transform playerTransform;
+    private SpriteRenderer spriteRenderer;
+    private Color orijinalRenk;
 
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>(); //[cite: 3]
-        if (spriteRenderer != null) orijinalRenk = spriteRenderer.color; //[cite: 3]
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null) orijinalRenk = spriteRenderer.color;
 
-        GameObject player = GameObject.Find("Kealon"); //[cite: 3]
-        if (player != null) playerTransform = player.transform; //[cite: 3]
+        GameObject player = GameObject.Find("Kealon");
+        if (player != null) playerTransform = player.transform;
     }
 
     private bool OyuncuYakinMi()
     {
-        if (playerTransform == null) return false; //[cite: 3]
-        return Vector2.Distance(transform.position, playerTransform.position) <= etkilesimMesafesi; //[cite: 3]
+        if (playerTransform == null) return false;
+        return Vector2.Distance(transform.position, playerTransform.position) <= etkilesimMesafesi;
     }
 
     private void OnMouseOver()
     {
-        if (OyuncuYakinMi()) //[cite: 3]
+        if (OyuncuYakinMi())
         {
-            if (gozImleci != null) Cursor.SetCursor(gozImleci, Vector2.zero, CursorMode.Auto); //[cite: 3]
-            if (spriteRenderer != null) spriteRenderer.color = parlamaRengi; //[cite: 3]
+            if (gozImleci != null) Cursor.SetCursor(gozImleci, Vector2.zero, CursorMode.Auto);
+            if (spriteRenderer != null) spriteRenderer.color = parlamaRengi;
         }
         else
         {
-            NormalDurumaDon(); //[cite: 3]
+            NormalDurumaDon();
         }
     }
 
     private void OnMouseExit()
     {
-        NormalDurumaDon(); //[cite: 3]
+        NormalDurumaDon();
     }
 
     private void OnMouseDown()
     {
-        if (OyuncuYakinMi()) //[cite: 3]
+        if (OyuncuYakinMi())
         {
-            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto); //[cite: 3]
-            
-            // Yeni kamera geçişini tetikliyoruz
+            // EĞER bu objede bir "ItemKontrol" scripti varsa önce malzemeleri sorgula!
+            ItemKontrol gereksinimKontrolu = GetComponent<ItemKontrol>();
+            if (gereksinimKontrolu != null)
+            {
+                if (!gereksinimKontrolu.KosullarSaglandiMi())
+                {
+                    // Malzemeler eksikse uyarımızı veriyoruz
+                    gereksinimKontrolu.EngellemeUyarisiVer();
+
+                    // Karakterin takılı kalmasını önlemek için hareket kilidini açıyoruz
+                    KarakterHareketiniGeriAc();
+                    return; 
+                }
+            }
+
+            // Koşullar sağlandıysa normal geçişe devam et:
+            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
             KamerayiDegistir();
+        }
+    }
+
+    private void KarakterHareketiniGeriAc()
+    {
+        // Playermovement instance kontrolü yaparak karakterin hareketini geri açıyoruz
+        if (Playermovement.Instance != null)
+        {
+            Playermovement.Instance.canMove = true;
+            Debug.Log("Malzemeler eksik: Karakterin hareketi kilitlenmeden geri açıldı.");
         }
     }
 
@@ -65,21 +89,8 @@ public class ItemTiklama : MonoBehaviour
     {
         if (aktifEdilecekKamera != null)
         {
-            // Sahnede açık olan diğer kameraları bulup kapatmak için CameraManager kullanabiliriz
-            if (CameraManager.Instance != null)
-            {
-                // Eğer CameraManager varsa, onun üzerinden yönetmek çakışmaları önler
-                // Hangi kamerayı açmak istiyorsak onu yöneticiden geçirebiliriz.
-                // Veya en basit haliyle: sahnede aktif olan diğer kameraları kapatıp bunu açarız.
-                PasiflestirDigerKameralari();
-                aktifEdilecekKamera.SetActive(true);
-            }
-            else
-            {
-                // Eğer sahnede CameraManager kurmadıysan doğrudan manuel geçiş yap:
-                PasiflestirDigerKameralari();
-                aktifEdilecekKamera.SetActive(true);
-            }
+            PasiflestirDigerKameralari();
+            aktifEdilecekKamera.SetActive(true);
         }
         else
         {
@@ -89,11 +100,9 @@ public class ItemTiklama : MonoBehaviour
 
     private void PasiflestirDigerKameralari()
     {
-        // Sahnede "MainCamera" tagine sahip veya normal tüm kameraları bulup kapatır
         Camera[] tumKameralar = FindObjectsByType<Camera>(FindObjectsSortMode.None);
         foreach (Camera kam in tumKameralar)
         {
-            // Geçiş yapacağımız kamera hariç diğer tüm kameraların GameObject'lerini kapatıyoruz
             if (kam.gameObject != aktifEdilecekKamera)
             {
                 kam.gameObject.SetActive(false);
@@ -103,7 +112,7 @@ public class ItemTiklama : MonoBehaviour
 
     private void NormalDurumaDon()
     {
-        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto); //[cite: 3]
-        if (spriteRenderer != null) spriteRenderer.color = orijinalRenk; //[cite: 3]
+        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+        if (spriteRenderer != null) spriteRenderer.color = orijinalRenk;
     }
 }

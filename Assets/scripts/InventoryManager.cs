@@ -126,4 +126,19 @@ public class InventoryManager : MonoBehaviour
 
         Debug.Log(silinecekGorselAdi + " envanterde bulunamadığı için silme işlemi yapılmadı.");
     }
+
+    // Yeni eklenen arama fonksiyonu:
+    // Slotları tarar ve belirtilen isimde bir sprite yüklü mü kontrol eder.
+    public bool HasItem(string arananGorselAdi)
+    {
+        for (int i = 0; i < slots.Length; i++)
+        {
+            // Slot doluysa, sprite boş değilse ve sprite ismi aradığımız isimle uyuşuyorsa
+            if (isFull[i] && slots[i].sprite != null && slots[i].sprite.name == arananGorselAdi)
+            {
+                return true; // Eşya bulundu!
+            }
+        }
+        return false; // Tüm slotlar tarandı ama bulunamadı.
+    }
 }

@@ -3170,6 +3170,7 @@ GameObject:
   - component: {fileID: 504316456}
   - component: {fileID: 504316460}
   - component: {fileID: 504316459}
+  - component: {fileID: 504316461}
   - component: {fileID: 504316458}
   - component: {fileID: 504316457}
   m_Layer: 0
@@ -3319,6 +3320,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &504316461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504316455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b1b652246f73e141bbf08a7906077fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &518162952
 GameObject:
   m_ObjectHideFlags: 0
@@ -9343,7 +9356,7 @@ Transform:
   m_GameObject: {fileID: 1449426481}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -37, y: 15.9, z: -0.3}
+  m_LocalPosition: {x: -37, y: 15.9, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10321,6 +10334,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eskiCubukObjesi: {fileID: 1020821890}
   yeniKorkulukObjesi: {fileID: 1959575549}
+  korkulukBittiMi: 0
 --- !u!1 &1681419744
 GameObject:
   m_ObjectHideFlags: 0
@@ -10967,7 +10981,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1762858239}
+  - component: {fileID: 1762858244}
   - component: {fileID: 1762858238}
+  - component: {fileID: 1762858242}
+  - component: {fileID: 1762858240}
   m_Layer: 0
   m_Name: makas
   m_TagString: Untagged
@@ -11036,12 +11053,87 @@ Transform:
   m_GameObject: {fileID: 1762858237}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -38.53251, y: 11.139662, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 26.75, y: -3.67, z: -0.4}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1392778613}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1762858240
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762858237}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.055234194, y: 0.6903682}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 5, y: 5}
+    newSize: {x: 5, y: 5}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 3.5640426, y: 3.6192636}
+  m_EdgeRadius: 0
+--- !u!114 &1762858242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762858237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4882a975528d3e0489f8a9396ce08afc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1762858244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762858237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8fb170e01cbcf54ba4b2d638282ba1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spriteRenderer: {fileID: 1762858238}
+  originalColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 0.07630964, g: 1, b: 0.015686274, a: 1}
+  handCursor: {fileID: 2800000, guid: 657f7e76efab42d409c1193d7a1b8991, type: 3}
+  itemIcon: {fileID: 21300000, guid: e9e52f0db401ca242820980da5d945c0, type: 3}
+  interactionDistance: 3
 --- !u!1 &1765808626
 GameObject:
   m_ObjectHideFlags: 0
@@ -11972,8 +12064,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1893602964}
   - component: {fileID: 1893602966}
+  - component: {fileID: 1893602968}
   - component: {fileID: 1893602965}
   - component: {fileID: 1893602967}
+  - component: {fileID: 1893602969}
   m_Layer: 0
   m_Name: farmer1
   m_TagString: Untagged
@@ -12113,6 +12207,43 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.99583006, y: 1.8000203}
   m_EdgeRadius: 0
+--- !u!95 &1893602968
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893602963}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 50b468b44af9c6243926bd5aa27ebbcd, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1893602969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893602963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6827ebd97d724504fa2b965bdc0c128c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yuruMesafe: 2
+  yuruHizi: 2
+  koyluAnimator: {fileID: 0}
+  makasObjesi: {fileID: 1762858237}
 --- !u!1 &1896275081
 GameObject:
   m_ObjectHideFlags: 0
@@ -13402,7 +13533,6 @@ GameObject:
   - component: {fileID: 2026510164}
   - component: {fileID: 2026510168}
   - component: {fileID: 2026510169}
-  - component: {fileID: 2026510170}
   - component: {fileID: 2026510167}
   - component: {fileID: 2026510166}
   - component: {fileID: 2026510165}
@@ -13565,21 +13695,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a95872ff46f76644a05ecd6d001200a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2026510170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2026510163}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fdcec19a449e703409fbb9c8f8c7adab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  silinecekEsyaAdi: olta
-  mesafeKontroluOlsunMu: 1
-  etkilesimMesafesi: 100
 --- !u!1 &2031652869
 GameObject:
   m_ObjectHideFlags: 0

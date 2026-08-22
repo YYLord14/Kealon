@@ -50,4 +50,27 @@ public class CameraManager : MonoBehaviour
 
         Debug.Log($"Kamera değiştirildi. Aktif Kamera Indexi: {hedefKameraIndex}");
     }
+
+    public bool KameraAktifMi(GameObject hedefKamera)
+    {
+        if (kameralar == null || kameralar.Length == 0)
+        {
+            return hedefKamera != null && hedefKamera.activeInHierarchy;
+        }
+
+        if (hedefKamera == null)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < kameralar.Length; i++)
+        {
+            if (kameralar[i] == hedefKamera)
+            {
+                return kameralar[i].activeInHierarchy;
+            }
+        }
+
+        return hedefKamera.activeInHierarchy;
+    }
 }

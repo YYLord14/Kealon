@@ -862,6 +862,7 @@ GameObject:
   - component: {fileID: 80550949}
   - component: {fileID: 80550948}
   - component: {fileID: 80550951}
+  - component: {fileID: 80550952}
   m_Layer: 0
   m_Name: ayna1
   m_TagString: Ayna
@@ -1026,6 +1027,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &80550952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80550946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68a342e45024812a6a27b5caeed03875, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  seciliKamera: {fileID: 571610241}
+  hareketBilesenleri: []
+  rigidbody2D: {fileID: 0}
 --- !u!1 &88142010
 GameObject:
   m_ObjectHideFlags: 0
@@ -4287,6 +4303,7 @@ GameObject:
   - component: {fileID: 417152982}
   - component: {fileID: 417152981}
   - component: {fileID: 417152984}
+  - component: {fileID: 417152985}
   m_Layer: 0
   m_Name: ayna1 (1)
   m_TagString: Ayna
@@ -4451,6 +4468,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &417152985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417152979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68a342e45024812a6a27b5caeed03875, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  seciliKamera: {fileID: 571610241}
+  hareketBilesenleri: []
+  rigidbody2D: {fileID: 0}
 --- !u!1 &435419407
 GameObject:
   m_ObjectHideFlags: 0
@@ -8060,7 +8092,7 @@ Transform:
   m_GameObject: {fileID: 718265636}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -39, y: -0.04, z: -10}
+  m_LocalPosition: {x: -37, y: -0.04, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12279,6 +12311,7 @@ GameObject:
   - component: {fileID: 1078068699}
   - component: {fileID: 1078068698}
   - component: {fileID: 1078068701}
+  - component: {fileID: 1078068702}
   m_Layer: 0
   m_Name: ayna1 (2)
   m_TagString: Ayna
@@ -12443,6 +12476,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &1078068702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078068696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68a342e45024812a6a27b5caeed03875, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  seciliKamera: {fileID: 571610241}
+  hareketBilesenleri: []
+  rigidbody2D: {fileID: 0}
 --- !u!1 &1090556064
 GameObject:
   m_ObjectHideFlags: 0
@@ -18293,6 +18341,7 @@ GameObject:
   - component: {fileID: 1649682268}
   - component: {fileID: 1649682267}
   - component: {fileID: 1649682270}
+  - component: {fileID: 1649682271}
   m_Layer: 0
   m_Name: ayna1 (4)
   m_TagString: Ayna
@@ -18457,6 +18506,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &1649682271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649682265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68a342e45024812a6a27b5caeed03875, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  seciliKamera: {fileID: 571610241}
+  hareketBilesenleri: []
+  rigidbody2D: {fileID: 0}
 --- !u!1 &1656950383
 GameObject:
   m_ObjectHideFlags: 0
@@ -20619,6 +20683,7 @@ GameObject:
   - component: {fileID: 1827540057}
   - component: {fileID: 1827540056}
   - component: {fileID: 1827540059}
+  - component: {fileID: 1827540060}
   m_Layer: 0
   m_Name: ayna1 (3)
   m_TagString: Ayna
@@ -20783,6 +20848,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &1827540060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827540054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68a342e45024812a6a27b5caeed03875, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  seciliKamera: {fileID: 571610241}
+  hareketBilesenleri: []
+  rigidbody2D: {fileID: 0}
 --- !u!1 &1827901219
 GameObject:
   m_ObjectHideFlags: 0

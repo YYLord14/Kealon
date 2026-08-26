@@ -8,21 +8,20 @@ KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
 3. Unity Inspector penceresinde bu objeye tıkladığınızda "kapilar" (Doors) adında bir liste göreceksiniz.
 4. Bu listeye '+' ikonuna basarak yeni kapılar ekleyin.
 5. Her kapı için:
-   - kapiAdi: Kapıyı tanımlayacak özel bir isim (Örn: "Zindan Kapısı")
-   - gerekliEsya: Kapıyı açmak için gereken eşyanın tam adı (InventoryManager'daki resim adı)
-   - hedefKamera: Bu kapı açıldığında geçiş yapılacak kamera objesi
-6. Sahnede kapı olarak kullandığınız objelerin üzerine bir tıklama eventi ekleyerek veya ItemTiklama benzeri bir script içerisinden tıklandığında:
-   LevelManager.Instance.KapiyiAcmayiDene("Zindan Kapısı"); 
-   fonksiyonunu çağırarak tüm kilit ve kamera geçişi sürecini otomatik yönetebilirsiniz.
+   - Kapi Objesi: Kapının kendisi (sahnedeki GameObject)
+   - Gerekli Esya: Kapıyı açmak için gereken eşyanın resmi (Sprite). Eğer boş (None) bırakılırsa hiçbir şey gerekmez.
+   - Hedef Kamera: Bu kapı açıldığında geçiş yapılacak kamera objesi
+   - Door Controller: Kapının açık/kapalı görsel durumunu tutan script (DoorController).
+6. Kapıya tıklama (PlayerInteraction vb.) ayarlarken, LevelManager.Instance.KapiyiAcmayiDene(kapıObjesi) çağrısı yapın.
 */
 
 [System.Serializable]
 public class DoorData
 {
-    public string kapiAdi;
-    public string gerekliEsya;
+    public GameObject kapiObjesi; 
+    public Sprite gerekliEsya; // None ise hiçbir şey gerekmez
     public Camera hedefKamera;
-    public bool acikMi = false;
+    public DoorController doorController; // Açık/kapalı görseli için
 }
 
 public class LevelManager : MonoBehaviour
@@ -31,6 +30,9 @@ public class LevelManager : MonoBehaviour
 
     [Header("Bölüm Kapıları ve Kilitleri")]
     public List<DoorData> kapilar = new List<DoorData>();
+
+    public Camera anaKamera; // Oyunun normal (Main) kamerası
+    public GameObject oyuncuObjesi; // Hareketini durduracağımız karakter
 
     private void Awake()
     {
@@ -46,50 +48,82 @@ public class LevelManager : MonoBehaviour
 
     /// <summary>
     /// Bir kapıya tıklandığında bu fonksiyonu çağırın. 
-    /// İstenilen eşya envanterde varsa kapıyı açar ve kamerayı değiştirir.
     /// </summary>
-    public void KapiyiAcmayiDene(string acilacakKapiAdi)
+    public void KapiyiAcmayiDene(GameObject tiklananKapi)
     {
-        DoorData kapi = kapilar.Find(d => d.kapiAdi == acilacakKapiAdi);
+        DoorData kapi = kapilar.Find(d => d.kapiObjesi == tiklananKapi);
 
         if (kapi == null)
         {
-            Debug.LogWarning("Böyle bir kapı bulunamadı: " + acilacakKapiAdi);
+            Debug.LogWarning("Kapı LevelManager listesinde bulunamadı: " + tiklananKapi.name);
             return;
         }
 
-        if (kapi.acikMi)
+        // Kapı zaten açıksa (Puzzle bitmişse) direkt gir
+        if (kapi.doorController != null && kapi.doorController.bulmacaBitti)
         {
-            Debug.Log("Kapı zaten açık, içeri giriliyor.");
             KamerayaGec(kapi.hedefKamera);
             return;
         }
 
-        // Eğer eşya gerekmiyorsa veya envanterde varsa
-        if (string.IsNullOrEmpty(kapi.gerekliEsya) || (InventoryManager.Instance != null && InventoryManager.Instance.HasItem(kapi.gerekliEsya)))
+        // Eşya gerekmiyor mu VEYA gerekli eşya envanterde var mı?
+        bool esyaGerekmiyor = kapi.gerekliEsya == null;
+        bool envanterdeVar = !esyaGerekmiyor && InventoryManager.Instance != null && InventoryManager.Instance.HasItem(kapi.gerekliEsya.name);
+
+        if (esyaGerekmiyor || envanterdeVar)
         {
-            Debug.Log(kapi.kapiAdi + " başarıyla açıldı!");
-            kapi.acikMi = true;
+            if (kapi.doorController != null) kapi.doorController.BulmacaTamamlandi();
             KamerayaGec(kapi.hedefKamera);
+            Debug.Log(kapi.kapiObjesi.name + " başarıyla açıldı!");
         }
         else
         {
-            Debug.Log(kapi.kapiAdi + " kapısını açmak için gerekli eşya yok: " + kapi.gerekliEsya);
+            Debug.Log(kapi.kapiObjesi.name + " için gerekli eşya eksik!");
         }
     }
 
-    private void KamerayaGec(Camera yeniKamera)
+    /// <summary>
+    /// Odadaki bulmaca bitip de tekrar koridora/ana oyuna dönüleceğinde bu fonksiyonu çağırın.
+    /// </summary>
+    public void AnaKamerayaDon()
     {
-        if (yeniKamera == null) return;
+        KamerayaGec(anaKamera, false);
+    }
 
-        // Tüm kameraları kapat
+    /// <summary>
+    /// Hedef kameraya geçiş yapar ve eski kameraları kapatır.
+    /// </summary>
+    private void KamerayaGec(Camera hedefKamera, bool oyuncuyuKilitle = true)
+    {
+        if (hedefKamera == null) 
+        {
+            Debug.LogWarning("Hedef kamera atanmamış! Geçiş iptal edildi.");
+            return;
+        }
+
+        // Tüm aktif kameraları kapat (Hedef kamera hariç)
         Camera[] tumKameralar = FindObjectsByType<Camera>(FindObjectsSortMode.None);
         foreach (Camera kam in tumKameralar)
         {
-            kam.gameObject.SetActive(false);
+            if (kam != hedefKamera)
+            {
+                kam.gameObject.SetActive(false);
+                kam.enabled = false;
+            }
         }
 
-        // Sadece hedef kamerayı aç
-        yeniKamera.gameObject.SetActive(true);
+        // Hedef kamerayı aç
+        hedefKamera.gameObject.SetActive(true);
+        hedefKamera.enabled = true; 
+
+        // Oyuncu hareketini duruma göre kilitle veya aç
+        if (oyuncuObjesi != null)
+        {
+            Playermovement hareketScripti = oyuncuObjesi.GetComponent<Playermovement>();
+            if (hareketScripti != null) 
+            {
+                hareketScripti.canMove = !oyuncuyuKilitle; // İçeri girerken kilitler (false), Ana kameraya dönerken açar (true)
+            }
+        }
     }
 }

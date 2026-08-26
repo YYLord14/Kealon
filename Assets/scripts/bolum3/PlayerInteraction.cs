@@ -3,17 +3,12 @@ using UnityEngine.Events;
 
 /*
 KULLANIM REHBERİ:
-1. Etkileşime girilecek tüm nesnelere (Kapı, meşale, sandık vs.) bu scripti ekleyin.
-2. "Etkileşim Mesafesi"ni ayarlayın. Oyuncu bu mesafeden uzaksa tıklama çalışmaz.
-3. F tuşuna basılarak veya Tıklanarak etkileşime girilebilir.
-4. "Fare Üzerine Gelince Görsel" kısımlarını ayarlayarak (opsiyonel) hover efektleri verebilirsiniz.
-5. "EtkilesimeGirilince" eventine (Unity Inspector üzerinden + ikonuna basarak) çalışmasını istediğiniz diğer scriptlerin fonksiyonlarını bağlayın (Örn: LevelManager.KapiyiAcmayiDene).
-*/
+1. Etkileşime girilecek tüm nesnelere (Kapı, meşale, sandık vs.) bu scripti ekleyin.2. "Etkileşim Mesafesi"ni ayarlayın. Oyuncu bu mesafeden uzaksa tıklama çalışmaz.3. F tuşuna basılarak veya Tıklanarak etkileşime girilebilir.4. "Fare Üzerine Gelince Görsel" kısımlarını ayarlayarak (opsiyonel) hover efektleri verebilirsiniz.5. "EtkilesimeGirilince" eventine (Unity Inspector üzerinden + ikonuna basarak) çalışmasını istediğiniz diğer scriptlerin fonksiyonlarını bağlayın (Örn: LevelManager.KapiyiAcmayiDene).*/
 public class PlayerInteraction : MonoBehaviour
 {
     [Header("Etkileşim Ayarları")]
     public float etkilesimMesafesi = 3f;
-    private Transform oyuncuTransform;
+    public Transform oyuncuTransform; // Unity Inspector üzerinden karakteri buraya sürükleyin
 
     [Header("Görsel Ayarları (Opsiyonel)")]
     public SpriteRenderer spriteRenderer;
@@ -28,16 +23,17 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Start()
     {
-        GameObject player = GameObject.Find("Kealon");
-        if (player != null) oyuncuTransform = player.transform;
-        
         if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null && normalGorsel == null) normalGorsel = spriteRenderer.sprite;
     }
 
     private void Update()
     {
-        if (oyuncuTransform == null) return;
+        if (oyuncuTransform == null)
+        {
+            Debug.LogWarning(gameObject.name + ": PlayerInteraction scriptinde Oyuncu Transform boş! Lütfen Inspector'dan karakteri sürükleyin.");
+            return;
+        }
 
         // Mesafeyi kontrol et
         oyuncuYakinMi = Vector2.Distance(transform.position, oyuncuTransform.position) <= etkilesimMesafesi;

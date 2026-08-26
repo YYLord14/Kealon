@@ -1,12 +1,40 @@
 using UnityEngine;
 
-/// <summary>
-/// Depo, Simya, Zindan ve Muhafız odalarının (1-4) girişlerindeki kilitleri ve açılma animasyonlarını yönetir.
-/// </summary>
+/*
+KULLANIM REHBERİ:
+1. Kapı objenizin (Örn: Zindan Kapısı) üzerine bu scripti atın.
+2. Kapalı (kilitli/bulmaca bitmemiş) görselini ve Açık görselini inspector'dan ayarlayın.
+3. Bulmaca bittiğinde bu scriptteki "BulmacaTamamlandi()" fonksiyonunu çağırın. Kapı görseli otomatik değişecektir.
+*/
 public class DoorController : MonoBehaviour
 {
-    public void UnlockDoor()
+    [Header("Kapı Görselleri")]
+    public Sprite kapaliGorsel;
+    public Sprite acikGorsel;
+
+    private SpriteRenderer spriteRenderer;
+    public bool bulmacaBitti = false;
+
+    private void Awake()
     {
-        // Kapı kilidi açma ve animasyon tetikleme işlemleri burada yapılacak.
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        GorselGuncelle();
+    }
+
+    /// <summary>
+    /// Odanın içindeki bulmaca çözüldüğünde bu fonksiyonu çağırın.
+    /// </summary>
+    public void BulmacaTamamlandi()
+    {
+        bulmacaBitti = true;
+        GorselGuncelle();
+    }
+
+    private void GorselGuncelle()
+    {
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sprite = bulmacaBitti ? acikGorsel : kapaliGorsel;
+        }
     }
 }

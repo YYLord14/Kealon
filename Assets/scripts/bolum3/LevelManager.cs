@@ -68,7 +68,7 @@ public class LevelManager : MonoBehaviour
 
         // Eşya gerekmiyor mu VEYA gerekli eşya envanterde var mı?
         bool esyaGerekmiyor = kapi.gerekliEsya == null;
-        bool envanterdeVar = !esyaGerekmiyor && InventoryManager.Instance != null && InventoryManager.Instance.HasItem(kapi.gerekliEsya.name);
+        bool envanterdeVar = !esyaGerekmiyor && Bolum3InventoryManager.Instance != null && Bolum3InventoryManager.Instance.HasItem(kapi.gerekliEsya.name);
 
         if (esyaGerekmiyor || envanterdeVar)
         {

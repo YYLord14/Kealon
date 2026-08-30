@@ -10,6 +10,7 @@ KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
 5. Her kapı için:
    - Kapi Objesi: Kapının kendisi (sahnedeki GameObject)
    - Gerekli Esya: Kapıyı açmak için gereken eşyanın resmi (Sprite). Eğer boş (None) bırakılırsa hiçbir şey gerekmez.
+   - Esyayi Tuket: Eğer işaretliyse, kapı açılınca eşyadan 1 adet silinir.
    - Hedef Kamera: Bu kapı açıldığında geçiş yapılacak kamera objesi
    - Door Controller: Kapının açık/kapalı görsel durumunu tutan script (DoorController).
 6. Kapıya tıklama (PlayerInteraction vb.) ayarlarken, LevelManager.Instance.KapiyiAcmayiDene(kapıObjesi) çağrısı yapın.
@@ -20,8 +21,22 @@ public class DoorData
 {
     public GameObject kapiObjesi; 
     public Sprite gerekliEsya; // None ise hiçbir şey gerekmez
+    [Tooltip("Eğer işaretliyse, kapı açıldığında eşyadan 1 adet silinir.")]
+    public bool esyayiTuket = false; 
     public Camera hedefKamera;
+    public GameObject hedefArayuz; // (Opsiyonel) Bu kapıya girince açılacak olan Canvas/UI objesi
     public DoorController doorController; // Açık/kapalı görseli için
+}
+
+[System.Serializable]
+public class InteractableObjectData
+{
+    public GameObject esyaObjesi; 
+    public Sprite gerekliEsya; // None ise hiçbir şey gerekmez
+    [Tooltip("Eğer işaretliyse, eşya kullanıldığında 1 adet silinir.")]
+    public bool esyayiTuket = false; 
+    public Camera hedefKamera;
+    public GameObject hedefArayuz; // (Opsiyonel) Bu eşyaya girince açılacak olan Canvas/UI objesi
 }
 
 public class LevelManager : MonoBehaviour
@@ -30,6 +45,9 @@ public class LevelManager : MonoBehaviour
 
     [Header("Bölüm Kapıları ve Kilitleri")]
     public List<DoorData> kapilar = new List<DoorData>();
+
+    [Header("İçine Girilecek/Yakınlaşılacak Eşyalar")]
+    public List<InteractableObjectData> etkilesimliEsyalar = new List<InteractableObjectData>();
 
     public Camera anaKamera; // Oyunun normal (Main) kamerası
     public GameObject oyuncuObjesi; // Hareketini durduracağımız karakter
@@ -62,16 +80,30 @@ public class LevelManager : MonoBehaviour
         // Kapı zaten açıksa (Puzzle bitmişse) direkt gir
         if (kapi.doorController != null && kapi.doorController.bulmacaBitti)
         {
+            if (kapi.hedefArayuz != null)
+            {
+                kapi.hedefArayuz.SetActive(true);
+            }
             KamerayaGec(kapi.hedefKamera);
             return;
         }
 
         // Eşya gerekmiyor mu VEYA gerekli eşya envanterde var mı?
         bool esyaGerekmiyor = kapi.gerekliEsya == null;
-        bool envanterdeVar = !esyaGerekmiyor && Bolum3InventoryManager.Instance != null && Bolum3InventoryManager.Instance.HasItem(kapi.gerekliEsya.name);
+        bool envanterdeVar = !esyaGerekmiyor && InventoryManager.Instance != null && InventoryManager.Instance.HasItem(kapi.gerekliEsya.name);
 
         if (esyaGerekmiyor || envanterdeVar)
         {
+            // Eğer eşya tüketilecekse 1 adet sil
+            if (envanterdeVar && kapi.esyayiTuket)
+            {
+                InventoryManager.Instance.RemoveItemAmount(kapi.gerekliEsya.name, 1);
+            }
+
+            if (kapi.hedefArayuz != null)
+            {
+                kapi.hedefArayuz.SetActive(true);
+            }
             if (kapi.doorController != null) kapi.doorController.BulmacaTamamlandi();
             KamerayaGec(kapi.hedefKamera);
             Debug.Log(kapi.kapiObjesi.name + " başarıyla açıldı!");
@@ -83,10 +115,72 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Bir eşyaya (yakınlaşılacak/içine girilecek) tıklandığında bu fonksiyonu çağırın. 
+    /// </summary>
+    public void EsyayaYaklasmayiDene(GameObject tiklananEsya)
+    {
+        if (tiklananEsya == null)
+        {
+            Debug.LogError("EsyayaYaklasmayiDene çağrıldı ancak gönderilen eşya (GameObject) 'Boş/Null'! Unity'de objenin 'Etkilesime Girilince' eventinde parametre kutusuna objenin kendisini sürüklediğinizden emin olun.");
+            return;
+        }
+
+        InteractableObjectData esya = etkilesimliEsyalar.Find(e => e.esyaObjesi == tiklananEsya);
+
+        if (esya == null)
+        {
+            Debug.LogWarning("Eşya LevelManager listesinde bulunamadı: " + tiklananEsya.name);
+            return;
+        }
+
+        // Eşya gerekmiyor mu VEYA gerekli eşya envanterde var mı?
+        bool esyaGerekmiyor = esya.gerekliEsya == null;
+        bool envanterdeVar = !esyaGerekmiyor && InventoryManager.Instance != null && InventoryManager.Instance.HasItem(esya.gerekliEsya.name);
+
+        if (esyaGerekmiyor || envanterdeVar)
+        {
+            // Eğer eşya tüketilecekse 1 adet sil
+            if (envanterdeVar && esya.esyayiTuket)
+            {
+                InventoryManager.Instance.RemoveItemAmount(esya.gerekliEsya.name, 1);
+            }
+
+            if (esya.hedefArayuz != null)
+            {
+                esya.hedefArayuz.SetActive(true);
+            }
+            KamerayaGec(esya.hedefKamera);
+            Debug.Log(esya.esyaObjesi.name + " objesine yaklaşıldı/içine girildi!");
+        }
+        else
+        {
+            Debug.Log(esya.esyaObjesi.name + " için gerekli eşya eksik!");
+        }
+    }
+
+    /// <summary>
     /// Odadaki bulmaca bitip de tekrar koridora/ana oyuna dönüleceğinde bu fonksiyonu çağırın.
     /// </summary>
     public void AnaKamerayaDon()
     {
+        // Geri dönerken açık kalmış olabilecek tüm eşya arayüzlerini (Canvas) kapatıyoruz
+        foreach (var esya in etkilesimliEsyalar)
+        {
+            if (esya.hedefArayuz != null)
+            {
+                esya.hedefArayuz.SetActive(false);
+            }
+        }
+
+        // Aynı işlemi kapılar için de yapıyoruz
+        foreach (var kapi in kapilar)
+        {
+            if (kapi.hedefArayuz != null)
+            {
+                kapi.hedefArayuz.SetActive(false);
+            }
+        }
+
         KamerayaGec(anaKamera, false);
     }
 

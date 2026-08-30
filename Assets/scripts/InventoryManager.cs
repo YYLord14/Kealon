@@ -6,139 +6,197 @@ public class InventoryManager : MonoBehaviour
     public static InventoryManager Instance { get; private set; }
 
     [Header("Envanter Ayarları")]
-    public Transform inventoryBar;    // Hiyerarşideki inventorybar nesnesi[cite: 2]
-    public Image[] slots;             // 8 adet slotun Image bileşenleri[cite: 2]
+    public Transform inventoryBar;    
+    public Image[] slots;             
+    public TMPro.TextMeshProUGUI[] slotAmountTexts; // Eşya sayılarını gösterecek TextMeshPro UI objeleri
     
-    private int currentSlotIndex = 0; // Şu an seçili olan slot (0-7 arası)[cite: 2]
-    private bool[] isFull;            // Slotların dolu olup olmadığını tutar[cite: 2]
-    private Sprite[] emptySlotSprites; // Slotların boş halindeki kahverengi kutu resimlerini saklar[cite: 2]
+    private int currentSlotIndex = 0; 
+    private bool[] isFull;            
+    private int[] slotAmounts;        // Slotlardaki eşya sayıları
+    private Sprite[] emptySlotSprites; 
 
     private void Awake()
     {
-        DontDestroyOnLoad(gameObject); //[cite: 2]
+        DontDestroyOnLoad(gameObject); 
         if (Instance == null) 
         {
-            Instance = this; //[cite: 2]
+            Instance = this; 
         }
         else 
         {
-            Destroy(gameObject); //[cite: 2]
+            Destroy(gameObject); 
         }
     }
 
     void Start()
     {
-        isFull = new bool[slots.Length]; //[cite: 2]
-        emptySlotSprites = new Sprite[slots.Length]; //[cite: 2]
+        isFull = new bool[slots.Length]; 
+        slotAmounts = new int[slots.Length];
+        emptySlotSprites = new Sprite[slots.Length]; 
 
-        // Oyun başında her slotun kendi orijinal kahverengi resmini hafızaya kaydediyoruz[cite: 2]
+        // Oyun başında her slotun kendi orijinal kahverengi resmini hafızaya kaydediyoruz
         for (int i = 0; i < slots.Length; i++)
         {
             if (slots[i] != null)
             {
-                emptySlotSprites[i] = slots[i].sprite; //[cite: 2]
+                emptySlotSprites[i] = slots[i].sprite; 
             }
         }
 
-        HighlightCurrentSlot(); //[cite: 2]
+        SlotYazilariniGuncelle();
+        HighlightCurrentSlot(); 
     }
 
     void Update()
     {
-        // Fare tekerleği (Scroll) ile slotlar arası geçiş[cite: 2]
-        float scroll = Input.GetAxis("Mouse ScrollWheel"); //[cite: 2]
+        // Fare tekerleği (Scroll) ile slotlar arası geçiş
+        float scroll = Input.GetAxis("Mouse ScrollWheel"); 
         if (scroll > 0f)
         {
-            currentSlotIndex = (currentSlotIndex + 1) % slots.Length; //[cite: 2]
-            HighlightCurrentSlot(); //[cite: 2]
+            currentSlotIndex = (currentSlotIndex + 1) % slots.Length; 
+            HighlightCurrentSlot(); 
         }
         else if (scroll < 0f)
         {
-            currentSlotIndex = (currentSlotIndex - 1 + slots.Length) % slots.Length; //[cite: 2]
-            HighlightCurrentSlot(); //[cite: 2]
+            currentSlotIndex = (currentSlotIndex - 1 + slots.Length) % slots.Length; 
+            HighlightCurrentSlot(); 
         }
 
-        // Klavye sayı tuşları (1-8) ile slot seçimi[cite: 2]
+        // Klavye sayı tuşları (1-8) ile slot seçimi
         for (int i = 0; i < slots.Length; i++)
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i)) //[cite: 2]
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i)) 
             {
-                currentSlotIndex = i; //[cite: 2]
-                HighlightCurrentSlot(); //[cite: 2]
+                currentSlotIndex = i; 
+                HighlightCurrentSlot(); 
             }
         }
     }
 
     void HighlightCurrentSlot()
     {
-        // Seçili slotu belli etmek için rengini değiştiriyoruz[cite: 2]
+        // Seçili slotu belli etmek için rengini değiştiriyoruz
         for (int i = 0; i < slots.Length; i++)
         {
             if (slots[i] != null)
             {
                 if (i == currentSlotIndex)
                 {
-                    slots[i].color = new Color(1f, 0.5f, 0.5f); // Seçili slotu hafif kırmızımsı yapar[cite: 2]
+                    slots[i].color = new Color(1f, 0.5f, 0.5f); // Seçili slotu hafif kırmızımsı yapar
                 }
                 else
                 {
-                    slots[i].color = Color.white; // Seçili olmayanlar kendi orijinal renginde kalır[cite: 2]
+                    slots[i].color = Color.white; // Seçili olmayanlar kendi orijinal renginde kalır
                 }
             }
         }
     }
 
-    // Yerdeki eşya tıklandığında çalışan fonksiyon[cite: 2]
-    public void AddItem(Sprite itemSprite)
+    // Yerdeki eşya tıklandığında çalışan fonksiyon (Adet destekli)
+    public void AddItem(Sprite itemSprite, int amount = 1)
     {
+        // 1. Önce envanterde bu eşyadan zaten var mı diye kontrol et (varsa üzerine ekle)
         for (int i = 0; i < slots.Length; i++)
         {
-            // Eğer bu slot boşsa[cite: 2]
-            if (!isFull[i])
+            if (isFull[i] && slots[i].sprite != null && slots[i].sprite.name == itemSprite.name)
             {
-                isFull[i] = true; //[cite: 2]
-                slots[i].sprite = itemSprite; // Doğrudan kahverengi kutunun resmini kerpeten yapıyoruz[cite: 2]
-                
-                Debug.Log(itemSprite.name + " başarıyla " + (i + 1) + ". slota eklendi!"); //[cite: 2]
-                return; // Eşyayı yerleştirdik, döngüden çık[cite: 2]
+                slotAmounts[i] += amount;
+                SlotYazilariniGuncelle();
+                Debug.Log(itemSprite.name + " objesinden " + amount + " adet daha eklendi. Toplam: " + slotAmounts[i]);
+                return;
             }
         }
 
-        Debug.LogWarning("Envanter tamamen dolu!"); //[cite: 2]
+        // 2. Eşyadan yoksa, ilk bulduğu BOŞ slota yerleştir
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (!isFull[i])
+            {
+                isFull[i] = true; 
+                slots[i].sprite = itemSprite; 
+                slotAmounts[i] = amount;
+                
+                SlotYazilariniGuncelle();
+                Debug.Log(itemSprite.name + " başarıyla " + (i + 1) + ". slota (" + amount + " adet) eklendi!"); 
+                return; 
+            }
+        }
+
+        Debug.LogWarning("Envanter tamamen dolu!"); 
     }
 
-    // YENİ EKLEDİĞİMİZ SİLME FONKSİYONU:
-    // Resim adına göre envanterde tarama yapar, bulursa o slotu boşaltıp eski haline getirir.
-    public void EsyaSil(string silinecekGorselAdi)
+    // İstenilen miktarda eşya siler. Miktar 0'a veya altına düşerse slotu tamamen temizler.
+    public void RemoveItemAmount(string silinecekGorselAdi, int amount = 1)
     {
         for (int i = 0; i < slots.Length; i++)
         {
-            // Slot doluysa ve o slotun içindeki görselin ismi aradığımız isimle eşleşiyorsa
             if (isFull[i] && slots[i].sprite != null && slots[i].sprite.name == silinecekGorselAdi)
             {
-                isFull[i] = false; // Slotu artık boş olarak işaretle
-                slots[i].sprite = emptySlotSprites[i]; // Start'ta hafızaya aldığımız boş kahverengi resmi geri koy
-                
-                Debug.Log(silinecekGorselAdi + " envanterden başarıyla silindi ve slot temizlendi!");
-                return; // Silme işlemi tamamlandığı için döngüyü sonlandır
+                slotAmounts[i] -= amount;
+
+                // Eğer eşya sayısı 0 veya altına düştüyse slotu tamamen temizle
+                if (slotAmounts[i] <= 0)
+                {
+                    isFull[i] = false;
+                    slotAmounts[i] = 0;
+                    slots[i].sprite = emptySlotSprites[i]; // Boş kahverengi resme dön
+                    Debug.Log(silinecekGorselAdi + " envanterden tamamen silindi.");
+                }
+                else
+                {
+                    Debug.Log(silinecekGorselAdi + " objesinden " + amount + " adet silindi. Kalan: " + slotAmounts[i]);
+                }
+
+                SlotYazilariniGuncelle();
+                return; 
             }
         }
 
         Debug.Log(silinecekGorselAdi + " envanterde bulunamadığı için silme işlemi yapılmadı.");
     }
 
-    // Yeni eklenen arama fonksiyonu:
+    // Geriye dönük uyumluluk için eski silme fonksiyonu (Tümünü siler)
+    public void EsyaSil(string silinecekGorselAdi)
+    {
+        RemoveItemAmount(silinecekGorselAdi, 9999); // Mevcut sayıyı sıfırlamak için büyük bir değer gönderiyoruz
+    }
+
     // Slotları tarar ve belirtilen isimde bir sprite yüklü mü kontrol eder.
     public bool HasItem(string arananGorselAdi)
     {
         for (int i = 0; i < slots.Length; i++)
         {
-            // Slot doluysa, sprite boş değilse ve sprite ismi aradığımız isimle uyuşuyorsa
-            if (isFull[i] && slots[i].sprite != null && slots[i].sprite.name == arananGorselAdi)
+            if (isFull[i] && slots[i].sprite != null && slots[i].sprite.name == arananGorselAdi && slotAmounts[i] > 0)
             {
-                return true; // Eşya bulundu!
+                return true; 
             }
         }
-        return false; // Tüm slotlar tarandı ama bulunamadı.
+        return false; 
+    }
+
+    // Ekrandaki eşya adet (Stack) yazılarını günceller
+    private void SlotYazilariniGuncelle()
+    {
+        if (slotAmountTexts == null || slotAmountTexts.Length != slots.Length)
+        {
+            return; // UI yazıları atanmamış veya eksikse hata vermesin
+        }
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slotAmountTexts[i] != null)
+            {
+                // Eğer slot doluysa ve sayısı 1'den büyükse yazıyı göster, yoksa gizle
+                if (isFull[i] && slotAmounts[i] > 1)
+                {
+                    slotAmountTexts[i].gameObject.SetActive(true);
+                    slotAmountTexts[i].text = slotAmounts[i].ToString();
+                }
+                else
+                {
+                    slotAmountTexts[i].gameObject.SetActive(false);
+                }
+            }
+        }
     }
 }

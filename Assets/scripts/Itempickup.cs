@@ -84,23 +84,29 @@ public class ItemPickup : MonoBehaviour
         // Tıklandığında da mesafe kontrolü yapıyoruz (Uzaktan tıklarsa toplamasın)
         if (KarakterYakinMi())
         {
-            if (InventoryManager.Instance != null)
-            {
-                // Envantere ekle
-                InventoryManager.Instance.AddItem(itemIcon);
-
-                // İmleci sıfırla ve yerdeki objeyi yok et
-                Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
-                Destroy(gameObject);
-            }
-            else
-            {
-                Debug.LogError("Sahnede InventoryManager bulunamadı!");
-            }
+            EsyayiTopla();
         }
         else
         {
             Debug.Log("Kealon eşyaya çok uzak! Önce yaklaştırmalısın.");
+        }
+    }
+
+    // Başka scriptlerden de (örneğin PlayerInteraction) çağrılabilmesi için public yapıldı
+    public void EsyayiTopla()
+    {
+        if (InventoryManager.Instance != null)
+        {
+            // Envantere ekle
+            InventoryManager.Instance.AddItem(itemIcon);
+
+            // İmleci sıfırla ve yerdeki objeyi yok et
+            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+            Destroy(gameObject);
+        }
+        else
+        {
+            Debug.LogError("Sahnede InventoryManager bulunamadı!");
         }
     }
 

@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti, bir butona veya UI elemanına tıklandığında ana kamerayı belirli bir noktaya kaydırmak için kullanabilirsiniz.
+2. Inspector'da 'hedefKameraPozisyonu' ile kameranın gideceği koordinatları, 'hedefKameraBoyutu' ile kameranın ne kadar yakınlaşacağını (zoom) ayarlayın.
+3. 'kameraHizi' ile geçiş hızını belirleyin.
+4. UI Butonunun OnClick olayına bu objedeki 'KamerayiHedefeTasi' fonksiyonunu bağlayarak geçişi başlatabilirsiniz.
+*/
 public class KameraTasima : MonoBehaviour
 {
     [Header("Butona Basılınca Kameranın Gideceği Yer")]

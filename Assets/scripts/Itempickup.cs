@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti sahneden toplanıp envantere eklenecek nesnelere (örneğin anahtar, not vb.) ekleyin.
+2. Inspector'da 'itemIcon' kısmına, nesne envantere girdiğinde görünecek resmi sürükleyin.
+3. Karakterin nesneyi alabilmesi için yaklaşması gereken mesafeyi 'toplamaMesafesi'nden ayarlayın.
+4. Nesne tıklandığında envantere eklenir ve sahneden silinir.
+*/
 public class ItemPickup : MonoBehaviour
 {
     [Header("Envanter Ayarları")]

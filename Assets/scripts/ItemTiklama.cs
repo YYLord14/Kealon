@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti, tıklandığında sahnedeki başka bir kameraya geçiş yapmasını (örneğin bir bulmacaya veya masaya yakınlaşmayı) istediğiniz objeye ekleyin.
+2. Inspector'da 'aktifEdilecekKamera' kısmına, tıklandığında açılacak kamerayı sürükleyin.
+3. 'etkilesimMesafesi' ile karakterin nesneye ne kadar yaklaşması gerektiğini ayarlayın.
+4. Eğer tıklama için belirli eşyalar gerekiyorsa aynı objeye 'ItemKontrol' scripti de ekleyebilirsiniz.
+*/
 public class ItemTiklama : MonoBehaviour
 {
     [Header("Mesafe Kontrolü")]

@@ -1,6 +1,13 @@
 using UnityEngine;
 using System.Collections;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti, bir objeyle etkileşime girmeden önce envanterde belirli eşyaların olmasını şart koşmak istediğiniz nesnelere ekleyin.
+2. Inspector'da 'gerekenItemlar' listesine envanterde olması gereken eşyaların isimlerini yazın.
+3. 'eksikMalzemePaneli' kısmına, eşya yoksa ekranda 3 saniye görünüp kaybolacak olan uyarı UI (Canvas/Panel) objesini sürükleyin.
+4. Genellikle 'ItemTiklama' gibi diğer scriptlerle birlikte çalışır.
+*/
 public class ItemKontrol : MonoBehaviour
 {
     [Header("Gereken Malzemeler")]

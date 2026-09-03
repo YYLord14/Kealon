@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti, tıklandığında oyuncunun hareketini kilitlemesini istediğiniz nesneye ekleyin.
+2. Unity Inspector'da 'etkilesimMesafesi' ile karakterin nesneye ne kadar yaklaşması gerektiğini ayarlayın.
+3. Karakterin sahnede "Kealon" adında olması gerekir.
+4. Tıklanabilmesi için objenin üzerinde Collider olmalıdır.
+*/
 public class HareketiKapat : MonoBehaviour
 {
     [Header("Mesafe Kontrolü")]

@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti oyunun ana kamerasına (Main Camera) ekleyin.
+2. Inspector'da 'target' kısmına takip edilecek karakteri (Kealon) sürükleyin.
+3. 'minX' ve 'maxX' değerleri ile kameranın gidebileceği sınırları belirleyin.
+4. 'smoothSpeed' kameranın takip hızını, 'targetOffsetX' ise kameranın harekete geçmesi için karakterin merkezden ne kadar uzaklaşması gerektiğini belirler.
+*/
 public class CameraFollow : MonoBehaviour
 {
     public Transform target;        // Takip edilecek karakter (Player)

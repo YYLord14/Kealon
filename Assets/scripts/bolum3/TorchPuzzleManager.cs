@@ -12,6 +12,7 @@ public class TorchPuzzleManager : MonoBehaviour
 
     [Header("Şifre Çözüldüğünde Açılacak Kapı / Obje")]
     public GameObject gizliKapi;
+    public DoorController bagliKapi; // Bulmaca bitiminde açılacak kapı/durum
 
     private void Awake()
     {
@@ -41,6 +42,10 @@ public class TorchPuzzleManager : MonoBehaviour
         // if (Meşale1.yaniyorMu && !Meşale2.yaniyorMu ...) 
         // { 
         //     gizliKapi.SetActive(false); 
+        //     if (bagliKapi != null)
+        //     {
+        //         bagliKapi.BulmacaTamamlandi();
+        //     }
         // }
     }
 }

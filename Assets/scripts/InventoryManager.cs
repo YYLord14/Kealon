@@ -1,6 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Sahnede "InventoryManager" adında boş bir GameObject oluşturun veya mevcut yönetici objeye ekleyin.
+2. Inspector üzerinden 'inventoryBar' kısmına envanter arayüzünüzü sürükleyin.
+3. 'slots' kısmına envanterdeki resim (Image) objelerini, 'slotAmountTexts' kısmına ise adet sayılarını gösterecek TextMeshPro nesnelerini sırasıyla ekleyin.
+4. Oyun içinde eşya eklemek için 'InventoryManager.Instance.AddItem(sprite)' çağrılır.
+*/
 public class InventoryManager : MonoBehaviour
 {
     public static InventoryManager Instance { get; private set; }

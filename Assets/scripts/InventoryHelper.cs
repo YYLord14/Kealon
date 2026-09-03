@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu statik bir sınıftır, herhangi bir oyun objesine eklenmez.
+2. Diğer scriptler içinden, örneğin "InventoryHelper.EsyaVarMi('esya_adi')" şeklinde çağrılarak envanter kontrolü yapılmasını sağlar.
+3. "InventoryHelper.EsyaSil('esya_adi')" ile envanterdeki eşyanın silinmesini sağlar.
+*/
 public static class InventoryHelper
 {
     // Envanterde kerpeten var mı diye slotlardaki resim isimlerini kontrol eder

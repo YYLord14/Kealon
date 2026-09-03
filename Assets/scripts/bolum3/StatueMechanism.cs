@@ -39,6 +39,7 @@ public class StatueMechanism : MonoBehaviour
     [Header("Ödül")]
     public GameObject cikisAnahtariObjesi; // Çıkış anahtarı resmi (Kazanılınca gösterilecek)
     public Sprite cikisAnahtariResmi; // Envantere eklenecek anahtar
+    public DoorController bagliKapi; // Bulmaca bitiminde açılacak kapı/durum
 
     // Durum Kayıtları
     private int sökülenVidaSayisi = 0;
@@ -119,6 +120,11 @@ public class StatueMechanism : MonoBehaviour
             // Anahtarı ver
             if (cikisAnahtariObjesi != null) cikisAnahtariObjesi.SetActive(true);
             if (cikisAnahtariResmi != null) InventoryManager.Instance.AddItem(cikisAnahtariResmi);
+            
+            if (bagliKapi != null)
+            {
+                bagliKapi.BulmacaTamamlandi();
+            }
         }
         else
         {

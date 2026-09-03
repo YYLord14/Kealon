@@ -1,28 +1,21 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 /*
 KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
-1. Sahnede "LevelManager" adında boş (Empty) bir GameObject oluşturun.
-2. Bu scripti (LevelManager.cs) o boş GameObject'in içine sürükleyip bırakın.
-3. Unity Inspector penceresinde bu objeye tıkladığınızda "kapilar" (Doors) adında bir liste göreceksiniz.
-4. Bu listeye '+' ikonuna basarak yeni kapılar ekleyin.
-5. Her kapı için:
+1. Sahnede "LevelManager" adında boş (Empty) bir GameObject oluşturun.2. Bu scripti (LevelManager.cs) o boş GameObject'in içine sürükleyip bırakın.3. Unity Inspector penceresinde bu objeye tıkladığınızda "kapilar" (Doors) adında bir liste göreceksiniz.4. Bu listeye '+' ikonuna basarak yeni kapılar ekleyin.5. Her kapı için:
    - Kapi Objesi: Kapının kendisi (sahnedeki GameObject)
-   - Gerekli Esya: Kapıyı açmak için gereken eşyanın resmi (Sprite). Eğer boş (None) bırakılırsa hiçbir şey gerekmez.
-   - Esyayi Tuket: Eğer işaretliyse, kapı açılınca eşyadan 1 adet silinir.
-   - Hedef Kamera: Bu kapı açıldığında geçiş yapılacak kamera objesi
-   - Door Controller: Kapının açık/kapalı görsel durumunu tutan script (DoorController).
-6. Kapıya tıklama (PlayerInteraction vb.) ayarlarken, LevelManager.Instance.KapiyiAcmayiDene(kapıObjesi) çağrısı yapın.
-*/
+   - Gerekli Esya: Kapıyı açmak için gereken eşyanın resmi (Sprite). Eğer boş (None) bırakılırsa hiçbir şey gerekmez.- Esyayi Tuket: Eğer işaretliyse, kapı açılınca eşyadan 1 adet silinir.- Hedef Kamera: Bu kapı açıldığında geçiş yapılacak kamera objesi
+   - Door Controller: Kapının açık/kapalı görsel durumunu tutan script (DoorController).6. Kapıya tıklama (PlayerInteraction vb.) ayarlarken, LevelManager.Instance.KapiyiAcmayiDene(kapıObjesi) çağrısı yapın.*/
 
 [System.Serializable]
 public class DoorData
 {
-    public GameObject kapiObjesi; 
+
+    public GameObject kapiObjesi;
     public Sprite gerekliEsya; // None ise hiçbir şey gerekmez
     [Tooltip("Eğer işaretliyse, kapı açıldığında eşyadan 1 adet silinir.")]
-    public bool esyayiTuket = false; 
+    public bool esyayiTuket = false;
     public Camera hedefKamera;
     public GameObject hedefArayuz; // (Opsiyonel) Bu kapıya girince açılacak olan Canvas/UI objesi
     public DoorController doorController; // Açık/kapalı görseli için
@@ -31,10 +24,10 @@ public class DoorData
 [System.Serializable]
 public class InteractableObjectData
 {
-    public GameObject esyaObjesi; 
+    public GameObject esyaObjesi;
     public Sprite gerekliEsya; // None ise hiçbir şey gerekmez
     [Tooltip("Eğer işaretliyse, eşya kullanıldığında 1 adet silinir.")]
-    public bool esyayiTuket = false; 
+    public bool esyayiTuket = false;
     public Camera hedefKamera;
     public GameObject hedefArayuz; // (Opsiyonel) Bu eşyaya girince açılacak olan Canvas/UI objesi
 }
@@ -49,9 +42,33 @@ public class LevelManager : MonoBehaviour
     [Header("İçine Girilecek/Yakınlaşılacak Eşyalar")]
     public List<InteractableObjectData> etkilesimliEsyalar = new List<InteractableObjectData>();
 
+
+    [Header("Açıp Kapanacak Canvaslar")]
+    public GameObject oyunBasindaAcikKalacakCanvas;
+    public GameObject[] oyunBasindaKapanacakCanvaslar;
+
+    [Header("Genel Ayarlar")]
     public Camera anaKamera; // Oyunun normal (Main) kamerası
     public GameObject oyuncuObjesi; // Hareketini durduracağımız karakter
-
+    
+    private void Start()
+    {
+        if (oyunBasindaAcikKalacakCanvas != null)
+        {
+            oyunBasindaAcikKalacakCanvas.SetActive(true);
+        }
+        
+        if (oyunBasindaKapanacakCanvaslar != null)
+        {
+            foreach (GameObject canvas in oyunBasindaKapanacakCanvaslar)
+            {
+                if (canvas != null)
+                {
+                    canvas.SetActive(false);
+                }
+            }
+        }
+    }
     private void Awake()
     {
         if (Instance == null)
@@ -63,6 +80,7 @@ public class LevelManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
 
     /// <summary>
     /// Bir kapıya tıklandığında bu fonksiyonu çağırın. 
@@ -189,7 +207,7 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     private void KamerayaGec(Camera hedefKamera, bool oyuncuyuKilitle = true)
     {
-        if (hedefKamera == null) 
+        if (hedefKamera == null)
         {
             Debug.LogWarning("Hedef kamera atanmamış! Geçiş iptal edildi.");
             return;
@@ -208,13 +226,13 @@ public class LevelManager : MonoBehaviour
 
         // Hedef kamerayı aç
         hedefKamera.gameObject.SetActive(true);
-        hedefKamera.enabled = true; 
+        hedefKamera.enabled = true;
 
         // Oyuncu hareketini duruma göre kilitle veya aç
         if (oyuncuObjesi != null)
         {
             Playermovement hareketScripti = oyuncuObjesi.GetComponent<Playermovement>();
-            if (hareketScripti != null) 
+            if (hareketScripti != null)
             {
                 hareketScripti.canMove = !oyuncuyuKilitle; // İçeri girerken kilitler (false), Ana kameraya dönerken açar (true)
             }

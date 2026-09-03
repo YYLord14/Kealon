@@ -2,6 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti konuşacak olan NPC'ye veya nesneye ekleyin.
+2. Inspector'da 'konusmaBalonlari' listesine sırasıyla gösterilecek konuşma balonlarını (Canvas/Panel/UI) sürükleyin.
+3. 'baloncukSuresi' kısmından her bir konuşmanın ekranda ne kadar kalacağını belirleyin.
+4. 'etkilesimMesafesi' ile karakterin NPC'ye ne kadar yaklaşması gerektiğini ayarlayın.
+*/
 public class NPCDialogSistemi : MonoBehaviour
 {
     [Header("Mesafe Kontrolü")]

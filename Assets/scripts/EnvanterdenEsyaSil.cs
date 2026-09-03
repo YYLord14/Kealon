@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti tıklandığında envanterden bir eşya silmesini istediğiniz oyun objesine (GameObject) ekleyin.
+2. Unity Inspector üzerinden 'silinecekEsyaAdi' kısmına silinmesini istediğiniz eşyanın tam adını girin.
+3. 'mesafeKontroluOlsunMu' seçeneği ile karakterin nesneye yakın olması gerekip gerekmediğini ayarlayın.
+4. Objenin tıklanabilmesi için üzerinde mutlaka bir Collider (Örn: BoxCollider2D) olmalıdır.
+*/
 public class EnvanterdenEsyaSil : MonoBehaviour
 {
     [Header("Envanter Silme Ayarları")]

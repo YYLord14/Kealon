@@ -1,6 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti görseli değişecek olan 2D Sprite nesnesine veya UI Image nesnesine ekleyin.
+2. Unity Inspector'da 'yeniGorsel' kısmına dönüşmesini istediğiniz resmi sürükleyin.
+3. Eğer scripti bir SpriteRenderer veya Image bileşeni olan objeye eklediyseniz otomatik bulur, aksi halde ilgili kısımlara manuel atama yapabilirsiniz.
+4. Nesnenin tıklanarak değişmesi için üzerinde Collider olmalıdır, ya da UI butonundan 'GorseliDegistir' fonksiyonunu çağırabilirsiniz.
+*/
 public class GorselDegistirici : MonoBehaviour
 {
     [Header("Yeni Görsel Ayarları")]

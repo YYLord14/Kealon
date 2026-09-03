@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti oyuncunun kontrol edeceği ana karaktere (Kealon) ekleyin.
+2. Inspector'da 'moveSpeed' kısmından karakterin hareket hızını ayarlayın.
+3. Diğer scriptler (bulmacalar vb.) karakteri kilitlemek için 'Playermovement.Instance.canMove = false;' komutunu kullanır.
+4. Karakterin Animator ve SpriteRenderer bileşenleri otomatik algılanır ve yön tuşlarına (WASD/Oklar) göre animasyonlar oynatılır.
+*/
 public class Playermovement : MonoBehaviour
 {
     // Dışarıdaki scriptlerin erişebilmesi için statik bir Instance oluşturuyoruz

@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement; // Sahneleri yönetmek için bu kütüphane şarttır!
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti sahneleri yönetecek bir objeye (örneğin SceneManager objesi) ekleyin.
+2. 'OyunaBaslaVeyaDevamEt' fonksiyonunu Ana Menü'deki Oyna butonunun OnClick olayına bağlayarak kayıtlı oyuna devam edilmesini sağlayabilirsiniz.
+3. Bölüm geçişlerinde 'SahneyiKaydet("yeni_sahne_adi")' fonksiyonunu çağırarak oyuncunun ilerlemesini kaydedebilirsiniz.
+*/
 public class Sahnegecisi : MonoBehaviour
 {
     

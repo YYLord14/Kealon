@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti, tıklandığında kameranın pürüzsüzce kaymasını istediğiniz bir oyun objesine (2D Sprite) ekleyin.
+2. Inspector'da 'hedefKameraPozisyonu' ve 'hedefKameraBoyutu' ayarlarını girin.
+3. Bu obje bir çıkış/geri dönüş butonuysa 'geriDonusButonu' seçeneğini işaretleyin (bu sayede tıklandığında mesafe aranmaz ve kamera takibi geri açılır).
+4. Objenin tıklanabilmesi için üzerinde mutlaka Collider olmalıdır.
+*/
 public class KameraTasimaObjesi : MonoBehaviour
 {
     [Header("Mesafe Kontrolü")]

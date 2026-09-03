@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti, sadece belirli bir kamera aktifken hareket etmesini istediğiniz objelere (örneğin NPC'ler veya özel engeller) ekleyin.
+2. Inspector'da 'seciliKamera' kısmına, objenin hareketine izin verecek kamerayı sürükleyin.
+3. 'hareketBilesenleri' listesine objenin üzerinde bulunan ve kapatılıp açılacak hareket scriptlerini ekleyin.
+4. 'rigidbody2D' kısmına objenin Rigidbody2D bileşenini eklerseniz, kamera kapandığında fiziksel hareketleri de dondurulur.
+*/
 public class KameraBazliHareketKontrolu : MonoBehaviour
 {
     [Header("Kamera Seçimi")]

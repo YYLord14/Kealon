@@ -2,6 +2,12 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Sahnede "GameManager" adında boş bir GameObject oluşturup bu scripti ekleyin.
+2. Bu script, sahneler arası geçişte oyunun mevcut ilerlemesini (PlayerPrefs) kaydeder ve sonraki sahneye geçişi yönetir.
+3. Bir butona tıklayarak oyunu başlatmak veya sahne geçişi yapmak için butonun OnClick olayına bu objedeki 'StartGameRequest' fonksiyonunu bağlayın.
+*/
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }

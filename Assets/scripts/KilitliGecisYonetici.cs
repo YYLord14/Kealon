@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti, sadece oyuncunun envanterinde belirli bir eşya varken kameranın geçiş yapmasını (örneğin kilitli bir kapıya/masaya) istediğiniz objeye ekleyin.
+2. Inspector'da 'gerekliEsyaAdi' kısmına envanterde olması gereken eşyanın tam adını yazın.
+3. Kameranın kayacağı yeri 'hedefKameraPozisyonu' ve boyutunu 'hedefKameraBoyutu' kısmından belirleyin.
+4. Karakterin nesneye yeterince yakın olması gerekir ('etkilesimMesafesi'). Objede Collider olmalıdır.
+*/
 public class KilitliGecisYonetici : MonoBehaviour
 {
     [Header("Mesafe Kontrolü")]

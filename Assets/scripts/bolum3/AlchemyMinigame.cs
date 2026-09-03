@@ -40,6 +40,7 @@ public class AlchemyMinigame : MonoBehaviour
 
     [Header("Tamamlanma Olayı")]
     public GameObject pasSokucuEsya; // Oyun bitince verilecek eşya/görsel
+    public DoorController bagliKapi; // Bulmaca bitiminde açılacak kapı/durum
     public UnityEvent oyunKazanildiOlayi; // DoorController'ı veya başka scriptleri tetiklemek için Unity Event
 
     private List<List<Sprite>> tupler = new List<List<Sprite>>();
@@ -392,6 +393,11 @@ public class AlchemyMinigame : MonoBehaviour
             
             // Eğer Inspector'dan DoorController vs. eklendiyse onları çalıştır (Tetikle)
             oyunKazanildiOlayi?.Invoke();
+            
+            if (bagliKapi != null)
+            {
+                bagliKapi.BulmacaTamamlandi();
+            }
         }
     }
 

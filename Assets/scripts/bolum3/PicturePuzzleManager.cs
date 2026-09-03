@@ -18,6 +18,7 @@ public class PicturePuzzleManager : MonoBehaviour
     [Header("Puzzle Ayarları")]
     public Transform[] puzzleParcalari = new Transform[9];
     public GameObject sifreliParsomen; // Kazanılacak ödül resmi
+    public DoorController bagliKapi; // Bulmaca bitiminde açılacak kapı/durum
 
     private int boslukIndex = 8; // 9. parça boşluk (0-8 arası)
 
@@ -119,6 +120,10 @@ public class PicturePuzzleManager : MonoBehaviour
             if (sifreliParsomen != null)
             {
                 sifreliParsomen.SetActive(true); // Ödülü göster
+            }
+            if (bagliKapi != null)
+            {
+                bagliKapi.BulmacaTamamlandi();
             }
             gameObject.SetActive(false); // Puzzle'ı kapat
         }

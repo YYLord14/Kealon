@@ -1,5 +1,11 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Sahnede boş bir GameObject oluşturun (örneğin "CameraManager") ve bu scripti içine sürükleyin.
+2. Unity Inspector penceresinde "kameralar" listesine geçiş yapmak istediğiniz tüm kameraları ekleyin.
+3. Başka bir scriptten kamerayı değiştirmek için 'CameraManager.Instance.KameraDegistir(indexNumarasi)' kodunu kullanın.
+*/
 public class CameraManager : MonoBehaviour
 {
     // Singleton yapısı: Diğer scriptlerden kolayca "CameraManager.Instance" yazarak ulaşabilmek için

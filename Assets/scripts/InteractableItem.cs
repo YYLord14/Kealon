@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/*
+KULLANIM REHBERİ (NASIL KULLANACAĞIZ?):
+1. Bu scripti, yerden alınabilir eşyalara ekleyin.
+2. Unity Inspector'da 'handCursor' kısmına üzerine gelindiğinde çıkacak el ikonunu, 'itemIcon' kısmına ise envanterde görünecek resmi ekleyin.
+3. 'interactionDistance' ile karakterin eşyayı alabilmesi için gereken mesafeyi ayarlayın.
+4. Objenin üzerinde Collider olmalı ve 'Player' tagine sahip bir karakter sahnede bulunmalıdır.
+*/
 public class InteractableItem : MonoBehaviour
 {
     [Header("Görsel Ayarları")]

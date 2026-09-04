@@ -32,6 +32,15 @@ public class InteractableObjectData
     public GameObject hedefArayuz; // (Opsiyonel) Bu eşyaya girince açılacak olan Canvas/UI objesi
 }
 
+[System.Serializable]
+public class CameraCanvasBaglantisi
+{
+    [Tooltip("Geçiş yapılacak hedef kamera")]
+    public Camera kamera;
+    [Tooltip("Bu kameraya geçildiğinde otomatik açılacak Canvas")]
+    public GameObject canvas;
+}
+
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
@@ -42,6 +51,10 @@ public class LevelManager : MonoBehaviour
     [Header("İçine Girilecek/Yakınlaşılacak Eşyalar")]
     public List<InteractableObjectData> etkilesimliEsyalar = new List<InteractableObjectData>();
 
+
+    [Header("Otomatik Kamera-Canvas Bağlantıları")]
+    [Tooltip("Hangi kameraya geçilirse onun Canvas'ını açar, diğerlerini kapatır.")]
+    public List<CameraCanvasBaglantisi> kameraCanvasBaglantilari = new List<CameraCanvasBaglantisi>();
 
     [Header("Açıp Kapanacak Canvaslar")]
     public GameObject oyunBasindaAcikKalacakCanvas;
@@ -58,6 +71,7 @@ public class LevelManager : MonoBehaviour
             oyunBasindaAcikKalacakCanvas.SetActive(true);
         }
         
+        // Klasik yöntemle kapatılanlar
         if (oyunBasindaKapanacakCanvaslar != null)
         {
             foreach (GameObject canvas in oyunBasindaKapanacakCanvaslar)
@@ -66,6 +80,16 @@ public class LevelManager : MonoBehaviour
                 {
                     canvas.SetActive(false);
                 }
+            }
+        }
+
+        // Kamera bağlantısı olan canvasları oyun başında ana kameraya göre ayarla
+        foreach (var baglanti in kameraCanvasBaglantilari)
+        {
+            if (baglanti.canvas != null && baglanti.kamera != null)
+            {
+                // Sadece ana kameraya bağlı olanları aç, gerisini kapat
+                baglanti.canvas.SetActive(baglanti.kamera == anaKamera);
             }
         }
     }
@@ -203,9 +227,18 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Hedef kameraya geçiş yapar ve eski kameraları kapatır.
+    /// Sadece butondan vs. kameraya geçmek için (Unity Event desteği için tek parametreli)
     /// </summary>
-    private void KamerayaGec(Camera hedefKamera, bool oyuncuyuKilitle = true)
+    public void KamerayaGecButonIcin(Camera hedefKamera)
+    {
+        KamerayaGec(hedefKamera, true);
+    }
+
+    /// <summary>
+    /// Hedef kameraya geçiş yapar ve eski kameraları kapatır.
+    /// Dışarıdaki scriptlerden (veya butonlardan) direkt çağrılabilir.
+    /// </summary>
+    public void KamerayaGec(Camera hedefKamera, bool oyuncuyuKilitle = true)
     {
         if (hedefKamera == null)
         {
@@ -227,6 +260,16 @@ public class LevelManager : MonoBehaviour
         // Hedef kamerayı aç
         hedefKamera.gameObject.SetActive(true);
         hedefKamera.enabled = true;
+
+        // Kamera-Canvas Otomatik Bağlantılarını Kontrol Et
+        foreach (var baglanti in kameraCanvasBaglantilari)
+        {
+            if (baglanti.canvas != null && baglanti.kamera != null)
+            {
+                // Eğer bu bağlantının kamerası şu an açılan kameraysa Canvas'ı aktif yap, değilse kapat
+                baglanti.canvas.SetActive(baglanti.kamera == hedefKamera);
+            }
+        }
 
         // Oyuncu hareketini duruma göre kilitle veya aç
         if (oyuncuObjesi != null)

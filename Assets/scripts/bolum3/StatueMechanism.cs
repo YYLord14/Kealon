@@ -37,8 +37,8 @@ public class StatueMechanism : MonoBehaviour
     public GameObject kablolarObjesi; // Kesilecek kablo görseli
     
     [Header("Ödül")]
-    public GameObject cikisAnahtariObjesi; // Çıkış anahtarı resmi (Kazanılınca gösterilecek)
     public Sprite cikisAnahtariResmi; // Envantere eklenecek anahtar
+    public int cikisAnahtariAdedi = 1; // Kaç adet verilecek
     public DoorController bagliKapi; // Bulmaca bitiminde açılacak kapı/durum
 
     // Durum Kayıtları
@@ -118,8 +118,13 @@ public class StatueMechanism : MonoBehaviour
             InventoryManager.Instance.EsyaSil(kerpetenAdi);
 
             // Anahtarı ver
-            if (cikisAnahtariObjesi != null) cikisAnahtariObjesi.SetActive(true);
-            if (cikisAnahtariResmi != null) InventoryManager.Instance.AddItem(cikisAnahtariResmi);
+            if (cikisAnahtariResmi != null)
+            {
+                if (InventoryManager.Instance != null && !InventoryManager.Instance.HasItem(cikisAnahtariResmi.name))
+                {
+                    InventoryManager.Instance.AddItem(cikisAnahtariResmi, cikisAnahtariAdedi);
+                }
+            }
             
             if (bagliKapi != null)
             {

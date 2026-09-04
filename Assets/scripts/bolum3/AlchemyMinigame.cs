@@ -39,7 +39,8 @@ public class AlchemyMinigame : MonoBehaviour
     public Sprite[] renkGorselleri; // 5 Farklı rengin resmi
 
     [Header("Tamamlanma Olayı")]
-    public GameObject pasSokucuEsya; // Oyun bitince verilecek eşya/görsel
+    public Sprite kazanilanEsyaGorseli; // Envantere eklenecek eşya
+    public int kazanilanEsyaAdedi = 1; // Kaç adet eklenecek
     public DoorController bagliKapi; // Bulmaca bitiminde açılacak kapı/durum
     public UnityEvent oyunKazanildiOlayi; // DoorController'ı veya başka scriptleri tetiklemek için Unity Event
 
@@ -388,9 +389,17 @@ public class AlchemyMinigame : MonoBehaviour
         if (oyunBitti)
         {
             oyunTamamlandi = true;
-            Debug.Log("Simya Oyunu Bitti! Pas Sökücü kazanıldı ve kapı tetiklendi.");
-            if (pasSokucuEsya != null) pasSokucuEsya.SetActive(true); // Kazandırma işlemi
+            Debug.Log("Simya Oyunu Bitti! Eşya kazanıldı ve kapı tetiklendi.");
             
+            // Eğer eşya görseli atanmışsa ve envanterde yoksa, envantere ekle
+            if (kazanilanEsyaGorseli != null)
+            {
+                if (InventoryManager.Instance != null && !InventoryManager.Instance.HasItem(kazanilanEsyaGorseli.name))
+                {
+                    InventoryManager.Instance.AddItem(kazanilanEsyaGorseli, kazanilanEsyaAdedi);
+                }
+            }
+
             // Eğer Inspector'dan DoorController vs. eklendiyse onları çalıştır (Tetikle)
             oyunKazanildiOlayi?.Invoke();
             

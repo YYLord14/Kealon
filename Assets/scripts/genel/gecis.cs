@@ -51,6 +51,11 @@ public class Sahnegecisi : MonoBehaviour
         SceneManager.LoadScene("Settings");
     }
 
+    public void Baslangic()
+    {
+        SceneManager.LoadScene("Baslangic");
+    }
+
     public void OyundanCikisYap()
     {
     // Oyun derlenip bilgisayara kurulduğunda (Build alındığında) oyunu kapatır

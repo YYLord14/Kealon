@@ -1,79 +1,72 @@
 using UnityEngine;
-using UnityEngine.SceneManagement; // Sahneleri yönetmek için bu kütüphane şarttır!
+using UnityEngine.SceneManagement;
 
-public class Sahnegecisi : MonoBehaviour
+public class SahneGecisi : MonoBehaviour
 {
-    
-    public void OyunaBaslaVeyaDevamEt()
+    [Header("Geçiş Türü")]
+    [Tooltip("Eğer bu obje oyundan çıkış butonu/objesi ise işaretle.")]
+    public bool oyundanCik = false;
+
+    [Header("Sahne Ayarları (Çıkış Butonu Değilse)")]
+    [Tooltip("Geçilecek sahnenin tam adı (Örn: MAHZEN, settings, baslangic)")]
+    public string hedefSahneAdi;
+
+    [Header("Tetiklenme Türü")]
+    [Tooltip("Karakter objenin/portalın alanına girince otomatik geçsin mi?")]
+    public bool temasIleGec = false;
+
+    [Tooltip("Objeye veya görsele mouse ile tıklandığında geçsin mi?")]
+    public bool tiklamaIleGec = true;
+
+
+    // --- 1. MOUSE ILE TIKLANDIĞINDA (2D/3D Objeler için) ---
+    private void OnMouseDown()
     {
-        // "SonKaydedilenSahne" adında bir kayıt var mı diye kontrol ediyoruz
-        if (PlayerPrefs.HasKey("SonKaydedilenSahne"))
+        if (tiklamaIleGec)
         {
-            // Eğer varsa, o sahnenin adını hafızadan çekiyoruz
-            string yuklenecekSahne = PlayerPrefs.GetString("SonKaydedilenSahne");
-            
-            Debug.Log("Kayıt bulundu! Yüklenen Sahne: " + yuklenecekSahne);
-            SceneManager.LoadScene(yuklenecekSahne);
+            IslemYap();
+        }
+    }
+
+    // --- 2. TEMAS ILE (2D Collider Trigger için) ---
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (temasIleGec && other.CompareTag("Player"))
+        {
+            IslemYap();
+        }
+    }
+
+    // --- 3. TEMAS ILE (3D Collider Trigger için) ---
+    private void OnTriggerEnter(Collider other)
+    {
+        if (temasIleGec && other.CompareTag("Player"))
+        {
+            IslemYap();
+        }
+    }
+
+    // --- 4. UI BUTONU VEYA MANUEL ÇAĞIRMA İÇİN ---
+    public void IslemYap()
+    {
+        if (oyundanCik)
+        {
+            #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false; // Editor'da testi durdurur
+            #else
+            Application.Quit(); // Build alınmış oyunu kapatır
+            #endif
         }
         else
         {
-            // Eğer hiç kayıt yoksa (oyun ilk kez açılıyorsa) 1. bölümden başlatıyoruz
-            Debug.Log("Kayıt bulunamadı, oyun baştan başlıyor.");
-            SceneManager.LoadScene("gunesli_tarlalar");
+            if (!string.IsNullOrEmpty(hedefSahneAdi))
+            {
+                SceneManager.LoadScene(hedefSahneAdi);
+            }
+            else
+            {
+                Debug.LogWarning("Geçiş yapılacak sahne adı boş bırakılmış!");
+            }
         }
     }
-
-    // Oyuncu yeni bir sahneye/bölüme geçtiğinde BU FONKSİYONU ÇAĞIRACAKSINIZ
-    // Örnek kullanım: SahneGecisYoneticisi.SahneyiKaydet("degirmen_ici");
-    public void SahneyiKaydet(string sahneAdi)
-    {
-        PlayerPrefs.SetString("SonKaydedilenSahne", sahneAdi);
-        PlayerPrefs.Save(); // Veriyi diske kesin olarak yazar
-        Debug.Log("Oyun başarıyla kaydedildi! Sahne: " + sahneAdi);
-    }
-
-    // İleride menüye "Sıfırla" veya "Yeni Oyun" butonu koymak isterseniz bunu kullanabilirsiniz
-    public void KayitlariSifirla()
-    {
-        PlayerPrefs.DeleteKey("SonKaydedilenSahne");
-        Debug.Log("Kayıtlar silindi!");
-    }
-
-
-    public void About()
-    {
-        SceneManager.LoadScene("hakkinda");
-
-    }
-
-    public void Settings()
-    {
-        SceneManager.LoadScene("Settings");
-    }
-
-    public void Baslangic()
-    {
-        SceneManager.LoadScene("Baslangic");
-    }
-
-    public void OyundanCikisYap()
-    {
-    // Oyun derlenip bilgisayara kurulduğunda (Build alındığında) oyunu kapatır
-    Application.Quit(); 
-
-    // ÖNEMLİ: Application.Quit() editör içinde çalışırken oyunu durdurmaz.
-    // Kodun çalışıp çalışmadığını Unity Editöründe test edebilmek için alt satırı ekliyoruz:
-    Debug.Log("Oyundan çıkış yapıldı!"); 
-    }
-
-
-    public void BulmacadanGeriDon()
-    {
-        Debug.Log("Bulmacadan çıkılıyor, ana haritaya geri dönülüyor...");
-        
-        // Oyuncuyu çitin olduğu ana sahneye geri gönderiyoruz
-        SceneManager.LoadScene("gunesli_tarlalar");
-    }
-
-
 }

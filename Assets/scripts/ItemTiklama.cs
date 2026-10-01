@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class ItemTiklama : MonoBehaviour
 {
-    [Header("Mesafe Kontrolü")]
+    [Header("Mesafe ve Karakter Bağımsızlığı")]
+    [Tooltip("İşaretlenirse mesafe ve 'Kealon' karakter kontrolü yapılmaz. Menü butonları için işaretleyin.")]
+    public bool karakterdenBagimsiz = false;
     public float etkilesimMesafesi = 3f;
 
     [Header("İmleç ve Görsel Efekt")]
@@ -28,6 +30,9 @@ public class ItemTiklama : MonoBehaviour
 
     private bool OyuncuYakinMi()
     {
+        // Eğer karakterden bağımsız seçilmişse mesafeye bakma, her zaman true döndür
+        if (karakterdenBagimsiz) return true;
+
         if (playerTransform == null) return false;
         return Vector2.Distance(transform.position, playerTransform.position) <= etkilesimMesafesi;
     }

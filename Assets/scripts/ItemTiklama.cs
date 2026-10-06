@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ItemTiklama : MonoBehaviour
 {
@@ -120,4 +121,8 @@ public class ItemTiklama : MonoBehaviour
         Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         if (spriteRenderer != null) spriteRenderer.color = orijinalRenk;
     }
+
+
+
+    
 }

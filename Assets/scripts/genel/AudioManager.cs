@@ -1,110 +1,45 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-public class AudioManager : MonoBehaviour
+public class MusicVolumeController : MonoBehaviour
 {
-    public static AudioManager Instance;
+    [Header("Müzik ve Slider Ayarları")]
+    public AudioSource menuMusic; // Sahnedeki müzik objesi
+    private Slider volumeSlider;
 
-    [Header("Audio Source & Clips")]
-    public AudioSource musicSource;
-    public AudioClip menuMusic;
-
-    private void Awake()
+    void Awake()
     {
-        if (Instance == null)
+        // Bu script'in takılı olduğu Slider bileşenini otomatik al
+        volumeSlider = GetComponent<Slider>();
+    }
+
+    void Start()
+    {
+        if (volumeSlider != null)
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            // Slider min-max değerlerini ayarla (0 = Tam sessiz, 1 = Full ses)
+            volumeSlider.minValue = 0f;
+            volumeSlider.maxValue = 1f;
+
+            // Oyun başladığında slider fullde olsun (%100)
+            volumeSlider.value = 1f;
+
+            // Slider her kaydırıldığında SesGuncelle metodunu çalıştır
+            volumeSlider.onValueChanged.AddListener(SesGuncelle);
         }
-        else
+
+        if (menuMusic != null)
         {
-            Destroy(gameObject);
-            return;
+            menuMusic.volume = 1f; // Başlangıçta müziği full yap
         }
     }
 
-    private void OnEnable()
+    // Slider hareket ettikçe çalışan fonksiyon
+    public void SesGuncelle(float yeniSesSeviyesi)
     {
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-
-    private void Start()
-    {
-        if (musicSource == null)
+        if (menuMusic != null)
         {
-            musicSource = GetComponent<AudioSource>();
-        }
-
-        if (musicSource != null && menuMusic != null)
-        {
-            musicSource.clip = menuMusic;
-            musicSource.loop = true;
-        }
-
-        // Ses seviyesini yükle
-        float savedVolume = PlayerPrefs.GetFloat("MusicVolume", 1.0f);
-        bool isMuted = PlayerPrefs.GetInt("IsMuted", 0) == 1;
-
-        if (musicSource != null)
-        {
-            musicSource.volume = savedVolume;
-            musicSource.mute = isMuted;
-        }
-
-        // İlk açılışta sahne baslangic ise müziği başlat
-        KontrolEtVeCal(SceneManager.GetActiveScene().name);
-    }
-
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        KontrolEtVeCal(scene.name);
-    }
-
-    private void KontrolEtVeCal(string sahneAdi)
-    {
-        if (musicSource == null) return;
-
-        // Müzik SADECE 'baslangic' sahnesinde çalsın
-        if (sahneAdi == "baslangic")
-        {
-            if (!musicSource.isPlaying)
-            {
-                musicSource.Play();
-            }
-        }
-        else
-        {
-            // Başka bir sahneye geçildiğinde anında durdur
-            if (musicSource.isPlaying)
-            {
-                musicSource.Stop();
-            }
-        }
-    }
-
-    // UI Ayarları İçin Metotlar
-    public void SetVolume(float volume)
-    {
-        if (musicSource != null)
-        {
-            musicSource.volume = volume;
-            PlayerPrefs.SetFloat("MusicVolume", volume);
-            PlayerPrefs.Save();
-        }
-    }
-
-    public void SetMute(bool isMuted)
-    {
-        if (musicSource != null)
-        {
-            musicSource.mute = isMuted;
-            PlayerPrefs.SetInt("IsMuted", isMuted ? 1 : 0);
-            PlayerPrefs.Save();
+            menuMusic.volume = yeniSesSeviyesi;
         }
     }
 }

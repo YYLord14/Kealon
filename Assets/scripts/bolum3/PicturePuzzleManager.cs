@@ -1,16 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 /*
 KULLANIM REHBERİ (Kaydırmalı Yapboz - Sliding Puzzle):
-1. Canvas'ta bir panel oluşturup ona "GridLayoutGroup" ekleyin (3x3 olacak şekilde satır/sütun ayarlarını yapın).
-2. O panelin içine 9 adet "Image" (Buton özellikli) objesi koyun.
-3. Bu scripti GridLayoutGroup'un olduğu panele veya başka bir yönetici objeye atayın.
-4. "puzzleParcalari" listesine o 9 objenin Transform'unu sırasıyla sürükleyin.
-5. Son (9.) objenin görselini kapatın (veya boş bir resim atayın) ki boşluk olsun. 
-6. Script başladığında parçaları otomatik olarak karıştıracak ve çözülebilir bir hale getirecektir.
-7. Objelerin Button OnClick eventine "ParcayaTiklandi(parcaTransform)" şeklinde veya koddan otomatik bağlanmasını sağlayabilirsiniz. (Script otomatik bağlar)
+1. Canvas'ta bir panel oluşturup ona "GridLayoutGroup" ekleyin (3x3 olacak şekilde satır/sütun ayarlarını yapın).2. O panelin içine 9 adet "Image" (Buton özellikli) objesi koyun.3. Bu scripti GridLayoutGroup'un olduğu panele veya başka bir yönetici objeye atayın.4. "puzzleParcalari" listesine o 9 objenin Transform'unu sırasıyla sürükleyin.5. Son (9.) objenin görselini kapatın (veya boş bir resim atayın) ki boşluk olsun.6. Script başladığında parçaları otomatik olarak karıştıracak ve çözülebilir bir hale getirecektir.7. Objelerin Button OnClick eventine "ParcayaTiklandi(parcaTransform)" şeklinde veya koddan otomatik bağlanmasını sağlayabilirsiniz. (Script otomatik bağlar)
 */
 
 public class PicturePuzzleManager : MonoBehaviour
@@ -27,11 +21,12 @@ public class PicturePuzzleManager : MonoBehaviour
         // Butonlara tıklama eventi ekle
         for (int i = 0; i < puzzleParcalari.Length; i++)
         {
-            int index = i;
-            Button btn = puzzleParcalari[i].GetComponent<Button>();
-            if (btn == null) btn = puzzleParcalari[i].gameObject.AddComponent<Button>();
-            
-            btn.onClick.AddListener(() => ParcayaTiklandi(puzzleParcalari[index]));
+            Transform parcaTransform = puzzleParcalari[i]; // ÖNEMLİ: Referansı döngü içinde sabitliyoruz
+            Button btn = parcaTransform.GetComponent<Button>();
+            if (btn == null) btn = parcaTransform.gameObject.AddComponent<Button>();
+
+            // onClick tetiklendiğinde dizideki o anki index'i değil, doğrudan objenin kendisini gönderiyoruz
+            btn.onClick.AddListener(() => ParcayaTiklandi(parcaTransform));
         }
 
         // Çözülebilir kalması için rastgele geçerli hamleler yaparak karıştır
@@ -104,9 +99,6 @@ public class PicturePuzzleManager : MonoBehaviour
         bool bitti = true;
         for (int i = 0; i < puzzleParcalari.Length; i++)
         {
-            // Eğer objelerin orijinal isimleri "Parca0", "Parca1" gibiyse kontrol edebiliriz
-            // Veya her parçanın beklenen doğru sırasını tutan bir sistem kurabiliriz.
-            // En basiti, puzzleParcalari dizisinin ismiyle sırasını kontrol etmektir.
             if (puzzleParcalari[i].name != "Parca" + i)
             {
                 bitti = false;
@@ -119,13 +111,26 @@ public class PicturePuzzleManager : MonoBehaviour
             Debug.Log("Puzzle Çözüldü!");
             if (sifreliParsomen != null)
             {
-                sifreliParsomen.SetActive(true); // Ödülü göster
+                sifreliParsomen.SetActive(true); // Ödülü göster (istediğin özellik zaten kodda var)
             }
             if (bagliKapi != null)
             {
                 bagliKapi.BulmacaTamamlandi();
             }
-            gameObject.SetActive(false); // Puzzle'ı kapat
+
+            // gameObject.SetActive(false); yerine artık sağa kaydırma yapıyoruz.
+            // UI elementi (Canvas içinde) olduğu için RectTransform kullanıyoruz:
+            RectTransform rect = GetComponent<RectTransform>();
+            if (rect != null)
+            {
+                // Şimdilik sadece pozisyonu anında sağa çekiyoruz. (İleride buraya animasyon kodu eklenecek)
+                rect.anchoredPosition += new Vector2(500f, 0f);
+            }
+            else
+            {
+                // Eğer Canvas objesi değilse normal Transform
+                transform.position += new Vector3(10f, 0f, 0f);
+            }
         }
     }
 }

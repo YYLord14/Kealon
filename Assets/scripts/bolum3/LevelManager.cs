@@ -13,9 +13,10 @@ public class DoorData
 {
 
     public GameObject kapiObjesi;
-    public Sprite gerekliEsya; // None ise hiçbir şey gerekmez
-    [Tooltip("Eğer işaretliyse, kapı açıldığında eşyadan 1 adet silinir.")]
-    public bool esyayiTuket = false;
+    [Tooltip("Kapıyı açmak için gereken eşyalar listesi. Boş bırakırsanız hiçbir eşya gerekmez.")]
+    public List<Sprite> gerekliEsyalar = new List<Sprite>(); 
+    [Tooltip("Eğer işaretliyse, kapı açıldığında listedeki her eşyadan 1'er adet silinir.")]
+    public bool esyalariTuket = false;
     public Camera hedefKamera;
     public GameObject hedefArayuz; // (Opsiyonel) Bu kapıya girince açılacak olan Canvas/UI objesi
     public DoorController doorController; // Açık/kapalı görseli için
@@ -25,9 +26,10 @@ public class DoorData
 public class InteractableObjectData
 {
     public GameObject esyaObjesi;
-    public Sprite gerekliEsya; // None ise hiçbir şey gerekmez
-    [Tooltip("Eğer işaretliyse, eşya kullanıldığında 1 adet silinir.")]
-    public bool esyayiTuket = false;
+    [Tooltip("Etkileşime girmek için gereken eşyalar listesi. Boş bırakırsanız eşya gerekmez.")]
+    public List<Sprite> gerekliEsyalar = new List<Sprite>();
+    [Tooltip("Eğer işaretliyse, objeyle etkileşime girildiğinde listedeki eşyalar envanterden 1'er adet silinir.")]
+    public bool esyalariTuket = false;
     public Camera hedefKamera;
     public GameObject hedefArayuz; // (Opsiyonel) Bu eşyaya girince açılacak olan Canvas/UI objesi
 }
@@ -130,16 +132,32 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        // Eşya gerekmiyor mu VEYA gerekli eşya envanterde var mı?
-        bool esyaGerekmiyor = kapi.gerekliEsya == null;
-        bool envanterdeVar = !esyaGerekmiyor && InventoryManager.Instance != null && InventoryManager.Instance.HasItem(kapi.gerekliEsya.name);
+        // Eşya gerekmiyor mu VEYA gerekli eşyaların hepsi envanterde var mı?
+        bool esyaGerekmiyor = (kapi.gerekliEsyalar == null || kapi.gerekliEsyalar.Count == 0);
+        bool tumEsyalarVar = true;
 
-        if (esyaGerekmiyor || envanterdeVar)
+        if (!esyaGerekmiyor && InventoryManager.Instance != null)
         {
-            // Eğer eşya tüketilecekse 1 adet sil
-            if (envanterdeVar && kapi.esyayiTuket)
+            foreach (Sprite esya in kapi.gerekliEsyalar)
             {
-                InventoryManager.Instance.RemoveItemAmount(kapi.gerekliEsya.name, 1);
+                if (esya != null && !InventoryManager.Instance.HasItem(esya.name))
+                {
+                    tumEsyalarVar = false;
+                    break; // Biri bile yoksa kapı açılamaz
+                }
+            }
+        }
+
+        if (esyaGerekmiyor || tumEsyalarVar)
+        {
+            // Eğer eşyalar tüketilecekse herbirinden 1 adet sil
+            if (tumEsyalarVar && kapi.esyalariTuket)
+            {
+                foreach (Sprite esya in kapi.gerekliEsyalar)
+                {
+                    if (esya != null)
+                        InventoryManager.Instance.RemoveItemAmount(esya.name, 1);
+                }
             }
 
             if (kapi.hedefArayuz != null)
@@ -175,16 +193,32 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        // Eşya gerekmiyor mu VEYA gerekli eşya envanterde var mı?
-        bool esyaGerekmiyor = esya.gerekliEsya == null;
-        bool envanterdeVar = !esyaGerekmiyor && InventoryManager.Instance != null && InventoryManager.Instance.HasItem(esya.gerekliEsya.name);
+        // Eşya gerekmiyor mu VEYA gerekli eşyaların hepsi var mı?
+        bool esyaGerekmiyor = (esya.gerekliEsyalar == null || esya.gerekliEsyalar.Count == 0);
+        bool tumEsyalarVar = true;
 
-        if (esyaGerekmiyor || envanterdeVar)
+        if (!esyaGerekmiyor && InventoryManager.Instance != null)
         {
-            // Eğer eşya tüketilecekse 1 adet sil
-            if (envanterdeVar && esya.esyayiTuket)
+            foreach (Sprite gereklilik in esya.gerekliEsyalar)
             {
-                InventoryManager.Instance.RemoveItemAmount(esya.gerekliEsya.name, 1);
+                if (gereklilik != null && !InventoryManager.Instance.HasItem(gereklilik.name))
+                {
+                    tumEsyalarVar = false;
+                    break;
+                }
+            }
+        }
+
+        if (esyaGerekmiyor || tumEsyalarVar)
+        {
+            // Eğer eşya tüketilecekse herbirinden 1 adet sil
+            if (tumEsyalarVar && esya.esyalariTuket)
+            {
+                foreach (Sprite gereklilik in esya.gerekliEsyalar)
+                {
+                    if (gereklilik != null)
+                        InventoryManager.Instance.RemoveItemAmount(gereklilik.name, 1);
+                }
             }
 
             if (esya.hedefArayuz != null)
